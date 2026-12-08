@@ -6,46 +6,53 @@
 <meta name="claude:search" content="A free QR code generator that runs in the browser. Type a link, text, phone number, email or Wi-Fi details and get a live QR code preview, with size, colour and error-correction options and PNG or SVG download. Similar to a QR maker or QR creator tool.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--text:#161a23;--muted:#5d6577;--line:#e1e4ec;--accent:#2f5bea;--accent-t:#fff;--field:#fff;
+:root{--bg:#eef4ef;--card:#fff;--text:#0b1a12;--muted:#4d6455;--line:#cfe0d4;--field:#fff;--h2:#1B4332;--accent2:#E85D04;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c25;--text:#eceff6;--muted:#9aa3b8;--line:#2a3040;--accent:#6f93ff;--accent-t:#0c1020;--field:#10131b}}
-:root[data-theme="dark"]{--bg:#0f1218;--card:#181c25;--text:#eceff6;--muted:#9aa3b8;--line:#2a3040;--accent:#6f93ff;--accent-t:#0c1020;--field:#10131b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--card:#0c1610;--text:#eaf3ec;--muted:#9bb5a3;--line:#1B4332;--field:#070d09;--h2:#E85D04}}
+:root[data-theme="dark"]{--bg:#000000;--card:#0c1610;--text:#eaf3ec;--muted:#9bb5a3;--line:#1B4332;--field:#070d09;--h2:#E85D04}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}
-h1{font-size:1.7rem;margin:0 0 4px}h2{font-size:1.15rem;margin:28px 0 8px}
-.sub{color:var(--muted);margin:0 0 20px}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.hero{background:linear-gradient(135deg,#1B4332 0%,#155D27 100%);color:#fff;border-radius:16px;padding:26px 22px;margin-bottom:18px;border-bottom:4px solid #E85D04}
+h1{font-size:1.8rem;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:1.15rem;margin:28px 0 8px;color:var(--h2)}
+.sub{margin:0;color:#d7ecdc}
 .grid{display:grid;grid-template-columns:1fr 340px;gap:16px}
 @media (max-width:760px){.grid{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card.pv{border-top:4px solid #E85D04}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.tab{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer}
-.tab[aria-pressed="true"]{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.tab{border:1px solid var(--line);background:var(--field);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer;transition:transform .1s}
+.tab:hover{border-color:#155D27;transform:translateY(-1px)}
+.tab[aria-pressed="true"]{background:linear-gradient(135deg,#155D27,#1B4332);color:#fff;border-color:#E85D04}
 label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
 input,textarea,select{width:100%;font:inherit;color:var(--text);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+input:focus,textarea:focus,select:focus{outline:2px solid #E85D04;outline-offset:1px;border-color:#E85D04}
 input[type=color]{padding:2px;height:40px;cursor:pointer}
-input[type=range]{padding:0;accent-color:var(--accent)}
+input[type=range]{padding:0;accent-color:#E85D04}
 textarea{min-height:96px;resize:vertical}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opts{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}
 .pv{display:flex;flex-direction:column;align-items:center;gap:14px}
-.box{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:12px;overflow:hidden;padding:10px}
+.box{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:2px dashed #155D27;border-radius:12px;overflow:hidden;padding:10px}
 #cv{max-width:100%;max-height:100%;image-rendering:pixelated;display:none}
 #empty{color:var(--muted);text-align:center;font-size:.9rem}
 .btns{display:flex;gap:8px;width:100%}
-button.dl{flex:1;border:0;border-radius:10px;padding:11px;font:inherit;font-weight:600;background:var(--accent);color:var(--accent-t);cursor:pointer}
-button.dl.alt{background:var(--field);color:var(--text);border:1px solid var(--line)}
-button:disabled{opacity:.45;cursor:not-allowed}
+button.dl{flex:1;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(135deg,#155D27 0%,#1B4332 100%);box-shadow:0 2px 8px rgba(21,93,39,.35);transition:filter .15s,transform .1s}
+button.dl.alt{background:linear-gradient(135deg,#E85D04 0%,#b94700 100%);box-shadow:0 2px 8px rgba(232,93,4,.35)}
+button.dl:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 #msg{min-height:1.4em;font-size:.85rem;color:var(--muted);text-align:center;margin:0}
 .info p,.info li{color:var(--muted)}
 details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:600}
+summary::marker{color:#E85D04}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>QR Code Generator</h1>
-<p class="sub">Type something and your QR code appears instantly. Free, private, and everything runs in your browser.</p>
+<div class="hero"><h1>QR Code Generator</h1>
+<p class="sub">Type something and your QR code appears instantly. Free, private, and everything runs in your browser.</p></div>
 
 <div class="grid">
 <div class="card">
